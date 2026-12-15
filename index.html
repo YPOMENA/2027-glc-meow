@@ -300,6 +300,26 @@ table.sched td .sl{display:block;font-size:11px;font-weight:600;color:var(--gold
 .btn.primary{background:var(--blue);color:var(--card);border-color:var(--blue)}
 .btn:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
 
+
+/* registration report */
+#view-reg > section:first-child{padding-top:28px}
+.kpis.kpis3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.kpis.kpis3{grid-template-columns:minmax(0,1fr)}}
+.c-y{background:var(--azure)} .c-g{background:var(--gold)} .c-m{background:var(--line)}
+.rk{display:grid;gap:2px}
+.rk .rrow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px;align-items:center;padding-block:7px;border-top:1px solid var(--line);font-size:14px}
+.rk .rrow:first-child{border-top:0}
+.rk .rrow b{text-align:right;color:var(--blue);font-variant-numeric:tabular-nums}
+.rk .rbar{grid-column:1/-1;height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:-2px}
+.rk .rbar i{display:block;height:100%;background:var(--azure)}
+.roles{display:grid;gap:18px;align-content:start}
+.rolesgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+@media (max-width:860px){.rolesgrid{grid-template-columns:minmax(0,1fr)}}
+.roles h3{font-size:15px;margin-bottom:2px}
+.s0{background:var(--line)} .s1{background:color-mix(in srgb,var(--azure) 35%,var(--card))} .s2{background:color-mix(in srgb,var(--azure) 70%,var(--card))} .s3{background:var(--azure)}
+table.reg td.n,table.reg th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.reg tr.tot td{font-weight:700;color:var(--blue);border-bottom:0;border-top:2px solid var(--line)}
+.fn{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 footer{padding-block:48px 40px;color:var(--muted);font-size:13px;display:grid;gap:4px}
 footer b{color:var(--blue);font-family:var(--display)}
 
@@ -323,7 +343,7 @@ footer b{color:var(--blue);font-family:var(--display)}
   <div class="wrap">
     <div class="brand">MEO Workshop · GLC 2027</div>
     <nav class="nav" aria-label="Sections">
-      <a href="#road">Road to GLC</a><a href="#calls">Calls</a><a href="#resources">Resources</a><a href="#tasks">Tasks</a><a href="#meetings">Meetings</a>
+      <a href="#road">Road to GLC</a><a href="#calls">Calls</a><a href="#resources">Resources</a><a href="#tasks">Tasks</a><a href="#meetings">Meetings</a><a href="#registration">Registration</a>
     </nav>
   </div>
 </header>
@@ -345,6 +365,7 @@ footer b{color:var(--blue);font-family:var(--display)}
     <button class="tab" role="tab" id="tab-hub" aria-controls="view-hub" aria-selected="true" data-view="hub">Planning hub</button>
     
     <button class="tab" role="tab" id="tab-meetings" aria-controls="view-meetings" aria-selected="false" data-view="meetings">Meeting notes &amp; recordings</button>
+    <button class="tab" role="tab" id="tab-reg" aria-controls="view-reg" aria-selected="false" data-view="reg">Registration</button>
   </div>
   <div id="view-hub" role="tabpanel" aria-labelledby="tab-hub">
   <div class="kpis">
@@ -462,11 +483,64 @@ footer b{color:var(--blue);font-family:var(--display)}
     <div id="mtgList"></div>
   </section>
   </div>
+  <div id="view-reg" role="tabpanel" aria-labelledby="tab-reg" hidden>
+  <section id="registration">
+    <div class="sec-head"><div class="eyebrow">MEO workshop registration</div><span class="sync">Dashboard as of Tue 15 Dec 2026, 7:05pm</span></div>
+    <div class="kpis kpis3" style="margin-top:0">
+      <div class="tile"><div class="lbl">Registered</div><div class="big num">188</div><div class="sub">across both workshops</div></div>
+      <div class="tile"><div class="lbl">GLC San Diego</div><div class="big num">128</div><div class="meter"><i style="width:68.1%;background:var(--teal)"></i></div><div class="sub"><b>68%</b> of registrations</div></div>
+      <div class="tile"><div class="lbl">GLC Bangkok</div><div class="big num">60</div><div class="meter"><i style="width:31.9%;background:var(--green)"></i></div><div class="sub"><b>32%</b> of registrations</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><div class="eyebrow">Y and Gold · registered by chapter type</div><span class="sync">Dashboard as of 15 Dec, filtered by chapter type</span></div>
+    <div class="grid2">
+      <div class="card roles">
+        <div><h3 style="font-size:15px">GLC San Diego <span class="muted" style="font-weight:500;font-size:13px">· 128 registered</span></h3><div class="stack"><span class="c-y" style="width:60.94%" title="Y &amp; Integrated: 78"></span><span class="c-g" style="width:39.06%" title="Gold: 50"></span></div><div class="legend"><div><i class="c-y"></i>Y &amp; Integrated<b>78 · 61%</b></div><div><i class="c-g"></i>Gold<b>50 · 39%</b></div></div></div>
+        <div><h3 style="font-size:15px">GLC Bangkok <span class="muted" style="font-weight:500;font-size:13px">· 60 registered</span></h3><div class="stack"><span class="c-y" style="width:70.00%" title="Y &amp; Integrated: 42"></span><span class="c-g" style="width:30.00%" title="Gold: 18"></span></div><div class="legend"><div><i class="c-y"></i>Y &amp; Integrated<b>42 · 70%</b></div><div><i class="c-g"></i>Gold<b>18 · 30%</b></div></div></div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table class="reg"><thead><tr><th>Chapter type</th><th class="n">San Diego</th><th class="n">Bangkok</th><th class="n">Total</th><th class="n">%</th></tr></thead><tbody><tr><td>Y &amp; Integrated</td><td class="n">78</td><td class="n">42</td><td class="n">120</td><td class="n">64%</td></tr><tr><td>Gold</td><td class="n">50</td><td class="n">18</td><td class="n">68</td><td class="n">36%</td></tr><tr class="tot"><td>Total</td><td class="n">128</td><td class="n">60</td><td class="n">188</td><td class="n">100%</td></tr></tbody></table></div>
+        <p class="fn">Y &amp; Integrated combines the dashboard's YPO and Integrated chapter types.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><div class="eyebrow">Previous MEO training · by workshop</div><span class="sync">38 of 188 registered (20%) · dashboard as of 15 Dec</span></div>
+    <div class="card" style="max-width:620px">
+      <div class="tbl-wrap"><table class="reg"><thead><tr><th>Workshop</th><th class="n">Y &amp; Int.</th><th class="n">Gold</th><th class="n">Total</th></tr></thead><tbody><tr><td>2026 GLC Chicago</td><td class="n">7</td><td class="n">6</td><td class="n">13</td></tr><tr><td>2026 GLC Sydney</td><td class="n">5</td><td class="n">4</td><td class="n">9</td></tr><tr><td>Virtual Workshops 2026</td><td class="n">4</td><td class="n">2</td><td class="n">6</td></tr><tr><td>2025 GLC Barcelona</td><td class="n">3</td><td class="n">2</td><td class="n">5</td></tr><tr><td>2025 GLC Washington DC</td><td class="n">3</td><td class="n">–</td><td class="n">3</td></tr><tr><td>2024 GLC Miami</td><td class="n">1</td><td class="n">–</td><td class="n">1</td></tr><tr><td>2024 GLC Istanbul</td><td class="n">1</td><td class="n">–</td><td class="n">1</td></tr><tr class="tot"><td>Total</td><td class="n">24</td><td class="n">14</td><td class="n">38</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><div class="eyebrow">Previous roles held · 188 registered</div></div>
+    <div class="card"><div class="roles rolesgrid">
+        
+        <div><h3>All officer roles</h3><div class="stack"><span class="s0" style="width:11.70%" title="No previous officer role: 22"></span><span class="s1" style="width:25.53%" title="1–5 terms: 48"></span><span class="s2" style="width:25.53%" title="6–10 terms: 48"></span><span class="s3" style="width:37.23%" title="11+ terms: 70"></span></div><div class="legend"><div><i class="s0"></i>No previous officer role<b>22</b></div><div><i class="s1"></i>1–5 terms<b>48</b></div><div><i class="s2"></i>6–10 terms<b>48</b></div><div><i class="s3"></i>11+ terms<b>70</b></div></div></div>
+        <div><h3>Member Engagement Officer</h3><div class="stack"><span class="s0" style="width:63.83%" title="No MEO experience: 120"></span><span class="s1" style="width:19.15%" title="1 term: 36"></span><span class="s2" style="width:17.02%" title="2–3 terms: 32"></span></div><div class="legend"><div><i class="s0"></i>No MEO experience<b>120</b></div><div><i class="s1"></i>1 term<b>36</b></div><div><i class="s2"></i>2–3 terms<b>32</b></div></div></div>
+        <div><h3>Chapter Chair</h3><div class="stack"><span class="s0" style="width:60.11%" title="No CC experience: 113"></span><span class="s1" style="width:23.94%" title="1 term: 45"></span><span class="s2" style="width:15.96%" title="2–3 terms: 30"></span></div><div class="legend"><div><i class="s0"></i>No CC experience<b>113</b></div><div><i class="s1"></i>1 term<b>45</b></div><div><i class="s2"></i>2–3 terms<b>30</b></div></div></div>
+        <div><h3>Other core roles (LO, ALO, MO, FO)</h3><div class="stack"><span class="s0" style="width:41.49%" title="No core role: 78"></span><span class="s1" style="width:6.91%" title="1 term: 13"></span><span class="s2" style="width:51.60%" title="2–3 terms: 97"></span></div><div class="legend"><div><i class="s0"></i>No core role<b>78</b></div><div><i class="s1"></i>1 term<b>13</b></div><div><i class="s2"></i>2–3 terms<b>97</b></div></div></div>
+      </div></div>
+  </section>
+  <section>
+    <div class="sec-head"><div class="eyebrow">Who is registered · region and gender</div><span class="sync">From the registration lists of 14 Dec</span></div>
+    <div class="grid2">
+      <div class="card tbl-wrap"><table class="reg"><thead><tr><th>Primary region</th><th class="n">San Diego</th><th class="n">Bangkok</th><th class="n">Total</th></tr></thead><tbody><tr><td>Pacific US</td><td class="n">24</td><td class="n">–</td><td class="n">24</td></tr><tr><td>Latin America</td><td class="n">21</td><td class="n">–</td><td class="n">21</td></tr><tr><td>Northeastern US</td><td class="n">18</td><td class="n">–</td><td class="n">18</td></tr><tr><td>Southeast Asia</td><td class="n">1</td><td class="n">15</td><td class="n">16</td></tr><tr><td>Europe</td><td class="n">9</td><td class="n">6</td><td class="n">15</td></tr><tr><td>North Asia</td><td class="n">1</td><td class="n">13</td><td class="n">14</td></tr><tr><td>Western US</td><td class="n">13</td><td class="n">–</td><td class="n">13</td></tr><tr><td>South Asia</td><td class="n">–</td><td class="n">13</td><td class="n">13</td></tr><tr><td>Africa</td><td class="n">4</td><td class="n">8</td><td class="n">12</td></tr><tr><td>Southeast US and Caribbean</td><td class="n">11</td><td class="n">–</td><td class="n">11</td></tr><tr><td>Canada</td><td class="n">9</td><td class="n">1</td><td class="n">10</td></tr><tr><td>Mid-America US</td><td class="n">10</td><td class="n">–</td><td class="n">10</td></tr><tr><td>Australia/New Zealand</td><td class="n">4</td><td class="n">3</td><td class="n">7</td></tr><tr><td>Middle East/North Africa</td><td class="n">–</td><td class="n">3</td><td class="n">3</td></tr><tr><td>Region missing</td><td class="n">1</td><td class="n">–</td><td class="n">1</td></tr><tr class="tot"><td>Total</td><td class="n">126</td><td class="n">62</td><td class="n">188</td></tr></tbody></table></div>
+      <div class="card">
+        <div class="tbl-wrap"><table class="reg"><thead><tr><th>Gender</th><th class="n">San Diego</th><th class="n">Bangkok</th><th class="n">Total</th></tr></thead><tbody><tr><td>Female</td><td class="n">20</td><td class="n">15</td><td class="n">35</td></tr><tr><td>Male</td><td class="n">104</td><td class="n">47</td><td class="n">151</td></tr><tr><td>Not recorded</td><td class="n">2</td><td class="n">–</td><td class="n">2</td></tr><tr class="tot"><td>Total</td><td class="n">126</td><td class="n">62</td><td class="n">188</td></tr></tbody></table></div>
+        <div class="eyebrow" style="margin:22px 0 6px">Chapters</div>
+        <div class="tbl-wrap"><table class="reg"><thead><tr><th></th><th class="n">San Diego</th><th class="n">Bangkok</th></tr></thead><tbody>
+          <tr><td>Chapters represented</td><td class="n">119</td><td class="n">59</td></tr>
+          <tr><td>Chapters with 2+ MEOs</td><td class="n">5</td><td class="n">3</td></tr></tbody></table></div>
+        <p class="fn">The 14 Dec lists have 126 San Diego and 62 Bangkok registrations, while the 15 Dec dashboard shows 128 and 60. The total of 188 is the same, so two people may have switched workshops.</p>
+      </div>
+    </div>
+  </section>
+  </div>
 
   <footer>
     <b>Member Engagement Officer Workshop</b>
     <span>Workshop Delivery Team · GLC 2027 · Management Partners: Niloma, Mandi, Tamara, Jennifer · Champions: Jill, Marios, Ben, Mia · LDT partner: Pria Khullar</span>
-    <span>Tasks from RACI Matrix WDTM – MEO v2 · Content from FY27 MEO workshop outline · Calls from GLC Content Team Meeting Schedule v8 · Last updated Wed 9 Dec 2026</span>
+    <span>Tasks from RACI Matrix WDTM – MEO v2 · Content from FY27 MEO workshop outline · Calls from GLC Content Team Meeting Schedule v8 · Registration from the Elect MEO dashboard (15 Dec) and registration lists (14 Dec) · Last updated Tue 15 Dec 2026</span>
   </footer>
 </main>
 
@@ -483,10 +557,10 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   // View tabs
-  const VIEWS={hub:['road','calls','resources','tasks'],meetings:['meetings']};
+  const VIEWS={hub:['road','calls','resources','tasks'],meetings:['meetings'],reg:['registration']};
   function showView(v,scrollTo){
     document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));
-    $('#view-hub').hidden=v!=='hub'; $('#view-meetings').hidden=v!=='meetings';
+    $('#view-hub').hidden=v!=='hub'; $('#view-meetings').hidden=v!=='meetings'; $('#view-reg').hidden=v!=='reg';
     try{localStorage.setItem('meo-view',v)}catch(e){}
     if(scrollTo){const el=document.getElementById(scrollTo); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});}
   }
