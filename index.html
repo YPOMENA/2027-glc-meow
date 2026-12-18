@@ -169,6 +169,8 @@ td.who{font-weight:700;color:var(--blue)}
 .filters .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .fbtn{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
 .fbtn[aria-pressed="true"]{background:var(--blue);color:var(--card);border-color:var(--blue)}
+.fsel{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.fsel:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
 .fbtn:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
 .group-h{font-family:var(--display);font-weight:600;color:var(--blue);font-size:15px;padding:18px 0 6px;display:flex;justify-content:space-between}
 .task{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding-block:12px;border-top:1px solid var(--line);align-items:start}
@@ -337,6 +339,7 @@ table.reg tr.tot td{font-weight:700;color:var(--blue);border-bottom:0;border-top
 .pill.t-team{background:var(--paper-2);color:var(--azure);border:1px solid var(--line)}
 .pill.t-jd{background:var(--opt);color:var(--opt-ink)}
 .pill.t-lt{background:var(--amber-soft);color:var(--gold)}
+.pill.t-vw{background:var(--gold-soft);color:var(--gold)}
 .pill.t-lh{background:color-mix(in srgb,var(--teal) 14%,var(--card));color:var(--teal)}
 @media (max-width:600px){.crow{grid-template-columns:minmax(0,1fr)}.crow .cj{justify-self:start}}
 footer{padding-block:48px 40px;color:var(--muted);font-size:13px;display:grid;gap:4px}
@@ -407,15 +410,6 @@ footer b{color:var(--blue);font-family:var(--display)}
     <div class="months" id="months"></div>
   </section>
 
-  <!-- COMING UP (the full list is in the Calls tab) -->
-  <section id="upcoming">
-    <div class="sec-head"><div class="eyebrow">Coming up · calls</div><button type="button" class="linkbtn" data-goto="calls">See all calls →</button></div>
-    <div class="grid2">
-      <div class="card next" id="nextCall"></div>
-      <div class="card"><div class="eyebrow" style="margin-bottom:6px">After that</div><div class="rows" id="soonList"></div></div>
-    </div>
-  </section>
-
   <!-- RESOURCES -->
   <section id="resources">
     <div class="sec-head"><div class="eyebrow">Resources &amp; presentations</div></div>
@@ -479,7 +473,7 @@ footer b{color:var(--blue);font-family:var(--display)}
   </div>
   <div id="view-calls" role="tabpanel" aria-labelledby="tab-calls" hidden>
   <section id="calls">
-    <div class="sec-head"><div class="eyebrow">All calls · Oct 2026–May 2027</div><span class="sync">Dates and times in Dubai time</span></div>
+    <div class="sec-head"><div class="eyebrow">All calls · Oct 2026–Jun 2027</div><span class="sync">Dates are Dubai dates</span></div>
     <div class="card">
       <div class="filters" role="group" aria-label="Show calls">
         <span class="lab">Show</span>
@@ -494,8 +488,14 @@ footer b{color:var(--blue);font-family:var(--display)}
         <button class="fbtn" data-cf="type" data-v="jd" aria-pressed="false">JD coaching</button>
         <button class="fbtn" data-cf="type" data-v="lh" aria-pressed="false">LifeHikes</button>
         <button class="fbtn" data-cf="type" data-v="lt" aria-pressed="false">Learning Team</button>
+        <button class="fbtn" data-cf="type" data-v="vw" aria-pressed="false">Virtual workshops</button>
         <button class="fbtn" data-cf="type" data-v="ot" aria-pressed="false">Other</button>
       </div>
+      <div class="filters">
+        <label class="lab" for="cPerson">Person</label>
+        <select id="cPerson" class="fsel"><option value="all">Everyone</option><option value="tamara">Tamara</option><option value="niloma">Niloma</option><option value="mandi">Mandi</option><option value="jennifer">Jennifer</option><option value="jill">Jill</option><option value="marios">Marios</option><option value="ben">Ben</option><option value="mia">Mia</option></select>
+      </div>
+      <p class="tz" style="margin:0 0 6px"><span><b>GST</b> Dubai</span><span><b>PST/PDT</b> California</span><span><b>EST/EDT</b> Toronto &amp; New York</span><span><b>EET/EEST</b> Cyprus</span><span><b>MYT</b> Kuala Lumpur</span><span><b>AEST/AEDT</b> Sydney</span><span><b>NZST/NZDT</b> New Zealand</span><span>(the second name is summer time)</span></p>
       <div id="allCalls"></div>
       <p class="muted" style="font-size:13px;margin:16px 0 0">Content team calls are separate invites from Tamara, 60 minutes, Cohorts A &amp; B together; their notes and recordings are under Meeting notes. JD calls are split by cohort. LifeHikes shows only the sessions someone has signed up for. Each call shows its time for the rest of the team underneath.</p>
     </div>
@@ -588,7 +588,7 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   // View tabs
-  const VIEWS={hub:['road','upcoming','resources','tasks'],calls:['calls'],meetings:['meetings'],reg:['registration']};
+  const VIEWS={hub:['road','resources','tasks'],calls:['calls'],meetings:['meetings'],reg:['registration']};
   function showView(v,scrollTo){
     document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));
     Object.keys(VIEWS).forEach(k=>{$('#view-'+k).hidden=k!==v;});
@@ -649,7 +649,8 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
     {id:'m3',label:'Wed 11 / Thu 12 Nov',start:'2026-11-12T01:00:00Z',title:'MEOW GLC Meeting 3 (Cohorts A & B)',zoom:'https://ypo.zoom.us/j/92847020684'},
     {id:'m4',label:'Tue 1 / Wed 2 Dec',start:'2026-12-01T20:00:00Z',title:'MEOW GLC Meeting 4 (Cohorts A & B)',zoom:'https://ypo.zoom.us/j/96306340766'},
     {id:'m4b',label:'Mon 7 / Tue 8 Dec',start:'2026-12-08T04:30:00Z',title:'MEOW GLC Meeting 5 (Cohorts A & B)',agenda:['Review the Version 2 slides (Mandi) and the background design (Mia): one typeface, six chapter backgrounds, front and back covers, icons for table discussions','Agree the wording for the four personas','Get the slides ready before the holidays'],zoom:'https://ypo.zoom.us/j/91662054181'},
-    {id:'m5',label:'Tue 15 / Wed 16 Dec',start:'2026-12-15T20:00:00Z',title:'MEOW GLC Meeting 6 (Cohorts A & B)',zoom:'https://ypo.zoom.us/j/96752683142'}
+    {id:'m5',label:'Tue 15 / Wed 16 Dec',start:'2026-12-15T20:00:00Z',title:'MEOW GLC Meeting 6 (Cohorts A & B)',zoom:'https://ypo.zoom.us/j/96752683142'},
+    {id:'m7',label:'Tue 5 / Wed 6 Jan',start:'2027-01-05T18:00:00Z',title:'MEOW GLC Meeting 7 (Cohorts A & B)',tentative:true,agenda:['Last combined cohort call, one hour before the MEO App Demo']}
   ];
   // per person: [key, name, role, time zone]; local call times are worked out from the time zone
   const PEOPLE=[
@@ -685,24 +686,28 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
   // [standard name, daylight-saving name, time zone]; Dubai first
   const ZONES=[['GST','GST','Asia/Dubai'],['PST','PDT','America/Los_Angeles'],['EST','EDT','America/Toronto'],['EET','EEST','Asia/Nicosia'],['MYT','MYT','Asia/Kuala_Lumpur'],['AEST','AEDT','Australia/Sydney'],['NZST','NZDT','Pacific/Auckland']];
   const offMin=(iso,tz)=>{const m=new Date(iso).toLocaleString('en-US',{timeZone:tz,timeZoneName:'longOffset'}).match(/GMT([+-])(\d{2}):?(\d{2})?/); return m?(m[1]==='-'?-1:1)*(+m[2]*60+ +(m[3]||0)):0;};
+  const CITY={'Asia/Dubai':'Dubai','America/Los_Angeles':'California','America/Toronto':'Toronto/New York','Asia/Nicosia':'Cyprus','Asia/Kuala_Lumpur':'Kuala Lumpur','Australia/Sydney':'Sydney','Pacific/Auckland':'New Zealand'};
   const zName=(z,iso)=>{ if(z[0]===z[1]) return z[0]; const y=new Date(iso).getUTCFullYear(); const a=offMin(y+'-01-15T00:00:00Z',z[2]), b=offMin(y+'-07-15T00:00:00Z',z[2]); return a!==b&&offMin(iso,z[2])===Math.max(a,b)?z[1]:z[0]; };
-  const zoneTimes=c=>`<div class="tz">${ZONES.map(z=>{const t=localTime(c.start,z[2]); return `<span class="${t.odd?'odd':''}">${esc(zName(z,c.start))} <b>${esc(t.txt)}</b></span>`;}).join('')}</div>`;
+  const zoneTimes=c=>`<div class="tz">${ZONES.map(z=>{const t=localTime(c.start,z[2]); return `<span class="${t.odd?'odd':''}" title="${esc(CITY[z[2]]||'')}">${esc(zName(z,c.start))} <b>${esc(t.txt)}</b></span>`;}).join('')}</div>`;
   const zoomId=u=>{const m=String(u).match(/\/j\/(\d+)/); return m?m[1].replace(/^(\d{3})(\d{4})(\d+)$/,'$1 $2 $3'):'';};
   // ── All calls (Calls tab and the "Coming up" block). start = UTC, dur = minutes. Dubai has no daylight saving.
   const MORE_CALLS=[
     // JD Schramm coaching, split by cohort
-    {id:'jdb1',type:'jd',start:'2026-12-22T20:30:00Z',dur:30,title:'JD Schramm call · MEOW B (Mia & Ben)',org:'Jennifer',att:'JD Schramm, Mia, Ben',zones:[['AEST','AEDT','Australia/Sydney'],['NZST','NZDT','Pacific/Auckland']]},
-    {id:'jda1',type:'jd',start:'2027-01-07T13:00:00Z',dur:60,title:'JD Schramm call · MEOW A (Jill & Marios)',org:'Niloma',att:'JD Schramm, Jill, Marios',zones:[['EST','EDT','America/Toronto'],['EET','EEST','Asia/Nicosia']],note:'Content flow and opening'},
-    {id:'jdb2',type:'jd',start:'2027-01-19T20:30:00Z',dur:30,title:'JD Schramm call · MEOW B (Mia & Ben)',org:'Jennifer',att:'JD Schramm, Mia, Ben',zones:[['AEST','AEDT','Australia/Sydney'],['NZST','NZDT','Pacific/Auckland']]},
-    {id:'jda2',type:'jd',start:'2027-02-11T13:30:00Z',dur:60,title:'JD Schramm call · MEOW A (Jill & Marios)',org:'Niloma',att:'JD Schramm, Jill, Marios',zones:[['EST','EDT','America/Toronto'],['EET','EEST','Asia/Nicosia']],note:'Delivery practice'},
+    {id:'jdb1',type:'jd',start:'2026-12-22T20:30:00Z',dur:30,title:'JD Schramm call · MEOW B (Mia & Ben)',org:'Jennifer',att:'JD Schramm, Mia, Ben',who:['jennifer','ben','mia']},
+    {id:'jda1',type:'jd',start:'2027-01-07T13:00:00Z',dur:60,title:'JD Schramm call · MEOW A (Jill & Marios)',org:'Niloma',att:'JD Schramm, Jill, Marios',who:['niloma','jill','marios'],note:'Content flow and opening'},
+    {id:'jdb2',type:'jd',start:'2027-01-19T20:30:00Z',dur:30,title:'JD Schramm call · MEOW B (Mia & Ben)',org:'Jennifer',att:'JD Schramm, Mia, Ben',who:['jennifer','ben','mia']},
+    {id:'jda2',type:'jd',start:'2027-02-11T13:30:00Z',dur:60,title:'JD Schramm call · MEOW A (Jill & Marios)',org:'Niloma',att:'JD Schramm, Jill, Marios',who:['niloma','jill','marios'],note:'Delivery practice'},
     // Learning Team (WDT) calls, from the calendar invites (Dubai time)
     {id:'lt1',type:'lt',start:'2027-01-19T13:00:00Z',dur:60,title:'WDT Check In Call',org:'Learning Team',att:'Everyone',zoom:'https://ypo.zoom.us/j/95641791224'},
     {id:'lt4',type:'lt',start:'2027-02-23T13:00:00Z',dur:60,title:'WDT BKK Final Check In Call',org:'Learning Team',att:'Everyone',zoom:'https://ypo.zoom.us/j/95641791224'},
     {id:'lt5',type:'lt',start:'2027-03-23T12:00:00Z',dur:60,title:'WDT BKK Debrief Call',org:'Learning Team',att:'Everyone',zoom:'https://ypo.zoom.us/j/95641791224'},
     {id:'lt7',type:'lt',start:'2027-04-13T12:00:00Z',dur:60,title:'WDT SAN Final Check In Call',org:'Learning Team',att:'Everyone',zoom:'https://ypo.zoom.us/j/95641791224'},
     {id:'lt8',type:'lt',start:'2027-05-18T12:00:00Z',dur:60,title:'WDT SAN Debrief Call / WDT Celebration Call',org:'Learning Team',att:'Everyone',zoom:'https://ypo.zoom.us/j/95641791224'},
+    // Virtual workshops (fixed in New York time; length not confirmed yet)
+    {id:'vw1',type:'vw',start:'2027-04-05T13:00:00Z',title:'Virtual Workshop · Session 1',org:'Learning Team',att:'Jill & Marios (Champions); management TBC',who:['jill','marios'],note:'Mon 5 Apr, 9:00am New York'},
+    {id:'vw3',type:'vw',start:'2027-06-10T01:00:00Z',title:'Virtual Workshop · Session 3',org:'Learning Team',att:'Mia & Ben (Champions); management TBC',who:['ben','mia'],note:'Wed 9 Jun, 9:00pm New York · Thu 10 Jun, 5:00am in Dubai'},
     // Other
-    {id:'opy',type:'ot',start:'2027-01-05T19:00:00Z',dur:60,title:'MEO App (OPY) Demo for MEOW Champions',org:'Niloma',att:'MEOW Champions',note:'Tamara declined',zoom:'https://ypo.zoom.us/j/94199233509'}
+    {id:'opy',type:'ot',start:'2027-01-05T19:00:00Z',dur:60,title:'MEO App (OPY) Demo for MEOW Champions',org:'Niloma',att:'MEOW Champions',note:'Tamara declined',who:['niloma','jill','marios','ben','mia'],zoom:'https://ypo.zoom.us/j/94199233509'}
   ];
   // Who has asked for which LifeHikes session (key = course + session number)
   const LH_SIGNED={A1:'Marios',A2:'Mia, Ben',B1:'Mia, Ben',B2:'Marios',C1:'Jill',C3:'Marios'};
@@ -712,31 +717,32 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
    ['C','returning','Returning Champions and Management',['2027-02-09T01:00:00Z','2027-02-10T14:00:00Z','2027-02-17T14:00:00Z']]
   ].forEach(([k,part,who,starts])=>starts.forEach((st,i)=>{
     if(!LH_SIGNED[k+(i+1)]) return;
-    MORE_CALLS.push({id:'lh'+k+(i+1),type:'lh',start:st,dur:90,title:`LifeHikes Course ${k}${part==='returning'?'':' ('+part+')'} · session ${i+1} of ${starts.length}`,org:'Pria',att:who,signed:LH_SIGNED[k+(i+1)]});
+    MORE_CALLS.push({id:'lh'+k+(i+1),type:'lh',start:st,dur:90,title:`LifeHikes Course ${k}${part==='returning'?'':' ('+part+')'} · session ${i+1} of ${starts.length}`,org:'Pria',att:who,signed:LH_SIGNED[k+(i+1)],who:LH_SIGNED[k+(i+1)].split(/\s*,\s*/).map(x=>x.toLowerCase())});
   }));
-  const TYPES={team:['Content team','t-team'],jd:['JD coaching','t-jd'],lh:['LifeHikes','t-lh'],lt:['Learning Team','t-lt'],ot:['Other','t-team']};
+  const TYPES={team:['Content team','t-team'],jd:['JD coaching','t-jd'],lh:['LifeHikes','t-lh'],lt:['Learning Team','t-lt'],vw:['Virtual workshop','t-vw'],ot:['Other','t-team']};
   const ALL_CALLS=CALLS.map(c=>({...c,type:'team',dur:60,org:'Tamara',att:'Cohort A & B',title:c.title.replace(/^MEOW GLC (Content: )?/,'MEOW ').replace(' (Cohorts A & B)','')}))
     .concat(MORE_CALLS).sort((a,b)=>new Date(a.start)-new Date(b.start));
-  const cf={when:'all',type:'all'};
-  const cEnd=c=>new Date(c.start).getTime()+c.dur*60e3;
+  const cf={when:'all',type:'all',person:'all'};
+  const cEnd=c=>new Date(c.start).getTime()+(c.dur||60)*60e3;
   const cPast=c=>now>cEnd(c);
   const hm=(ms,tz)=>{const [h,m]=new Date(ms).toLocaleString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).split(':').map(Number); return {h:h%24,m};};
   const t12=x=>(x.h%12||12)+':'+String(x.m).padStart(2,'0'); const ap=x=>x.h<12?'am':'pm';
-  const tRange=c=>{const a=hm(new Date(c.start).getTime(),'Asia/Dubai'), b=hm(cEnd(c),'Asia/Dubai'); return ap(a)===ap(b)?`${t12(a)}–${t12(b)}${ap(b)}`:`${t12(a)}${ap(a)}–${t12(b)}${ap(b)}`;};
+  const tRange=c=>{if(!c.dur){const a=hm(new Date(c.start).getTime(),'Asia/Dubai'); return t12(a)+ap(a);} const a=hm(new Date(c.start).getTime(),'Asia/Dubai'), b=hm(cEnd(c),'Asia/Dubai'); return ap(a)===ap(b)?`${t12(a)}–${t12(b)}${ap(b)}`:`${t12(a)}${ap(a)}–${t12(b)}${ap(b)}`;};
   const cDay=c=>new Date(c.start).toLocaleDateString('en-GB',{timeZone:'Asia/Dubai',weekday:'short',day:'numeric',month:'short'});
   const cMonth=c=>new Date(c.start).toLocaleDateString('en-GB',{timeZone:'Asia/Dubai',month:'long',year:'numeric'});
-  const cZones=c=>`<div class="tz">${(c.zones?[ZONES[0],...c.zones]:ZONES).map(z=>{const t=localTime(c.start,z[2]); return `<span class="${t.odd?'odd':''}">${esc(zName(z,c.start))} <b>${esc(t.txt)}</b></span>`;}).join('')}</div>`;
-  const tPill=c=>`<span class="pill ${TYPES[c.type][1]}">${TYPES[c.type][0]}</span>`;
+  const zonesFor=c=>{ if(!c.who) return ZONES; const tzs=new Set(c.who.map(k=>(PEOPLE.find(p=>p[0]===k)||[])[3]).filter(Boolean)); return ZONES.filter(z=>tzs.has(z[2])); };
+  const cZones=c=>`<div class="tz">${zonesFor(c).map(z=>{const t=localTime(c.start,z[2]); return `<span class="${t.odd?'odd':''}" title="${esc(CITY[z[2]]||'')}">${esc(zName(z,c.start))} <b>${esc(t.txt)}</b></span>`;}).join('')}</div>`;
+  const tPill=c=>`<span class="pill ${TYPES[c.type][1]}">${TYPES[c.type][0]}</span>${c.tentative?'<span class="pill soon">Not confirmed</span>':''}`;
   const cMeta=c=>`<div class="cm"><span>Organizer <b>${c.org==='TBC'?'<span class="tbc">TBC</span>':esc(c.org)}</b></span><span>Attendees <b>${esc(c.att)}</b></span>${c.signed?`<span>Signed up <b>${esc(c.signed)}</b></span>`:''}${c.note?`<span>${esc(c.note)}</span>`:''}</div>`;
   function callRow(c,nx){
     const past=cPast(c);
     const right=past&&c.type==='team'?'<button type="button" class="linkbtn" data-goto="meetings">Notes &amp; recording</button>':'';
-    return `<div class="crow${past?' past':''}${nx?' nx':''}"><div class="cd">${esc(cDay(c))}<small>${esc(tRange(c))}</small><small>${c.dur} min</small></div>
+    return `<div class="crow${past?' past':''}${nx?' nx':''}"><div class="cd">${esc(cDay(c))}</div>
       <div><div class="ct">${esc(c.title)}${tPill(c)}${nx?'<span class="pill soon">Next</span>':''}</div>${cMeta(c)}${past?'':cZones(c)}</div><div class="cj">${right}</div></div>`;
   }
   function renderCalls(){
     const nx=ALL_CALLS.find(c=>!cPast(c));
-    const list=ALL_CALLS.filter(c=>(cf.type==='all'||c.type===cf.type)&&(cf.when==='all'||(cf.when==='past')===cPast(c)));
+    const list=ALL_CALLS.filter(c=>(cf.person==='all'||!c.who||c.who.includes(cf.person))&&(cf.type==='all'||c.type===cf.type)&&(cf.when==='all'||(cf.when==='past')===cPast(c)));
     let h='', mo='';
     list.forEach(c=>{const m=cMonth(c); if(m!==mo){h+=`<div class="callmonth">${esc(m)}</div>`; mo=m;} h+=callRow(c,c===nx);});
     $('#allCalls').innerHTML=h||'<div class="empty">No calls with these filters.</div>';
@@ -745,7 +751,7 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
     let att=''; const ti=CALLS.findIndex(x=>x.id===nx.id);
     if(nx.type==='team'&&ti>=0){ const st=PEOPLE.map(p=>({p,s:cellState(p,ti)}));
       att=`<ul style="margin-top:12px">${st.map(x=>`<li class="${x.s.out?'o':(x.s.odd||x.s.maybe)?'e':''}"><span>${esc(x.p[1])}</span><span>${x.s.out?(x.s.fixed?esc(x.s.txt):"Can't make it"):esc(x.s.txt)}</span></li>`).join('')}</ul>`; }
-    nc.innerHTML=`<div class="eyebrow">Next call</div><div class="when-big">${esc(cDay(nx))}</div><div class="muted" style="font-size:14px">${esc(tRange(nx))} Dubai time · ${nx.dur} min</div>
+    nc.innerHTML=`<div class="eyebrow">Next call</div><div class="when-big">${esc(cDay(nx))}</div><div class="muted" style="font-size:14px">${esc(tRange(nx))} Dubai time${nx.dur?' · '+nx.dur+' min':''}</div>
       <div style="font-weight:700;margin-top:10px">${esc(nx.title)} ${tPill(nx)}</div>${cMeta(nx)}
 ${cZones(nx)}
       ${nx.agenda?`<div class="eyebrow" style="margin:12px 0 4px">Agenda</div><ol class="slots" style="margin:0">${nx.agenda.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>`:''}${att}`;
@@ -753,6 +759,7 @@ ${cZones(nx)}
     $('#soonList').innerHTML=after.map(c=>`<div class="row"><div class="d">${esc(cDay(c))}</div><div><div class="t">${esc(c.title)}</div><div class="s">${esc(tRange(c))} Dubai · ${esc(TYPES[c.type][0])}</div></div></div>`).join('')
       +`<p style="margin:12px 0 0"><button type="button" class="linkbtn" data-goto="calls">See all ${ALL_CALLS.length} calls →</button></p>`;
   }
+  $('#cPerson').addEventListener('change',e=>{ cf.person=e.target.value; renderCalls(); });
   document.querySelectorAll('.fbtn[data-cf]').forEach(b=>b.addEventListener('click',()=>{
     cf[b.dataset.cf]=b.dataset.v;
     document.querySelectorAll(`.fbtn[data-cf="${b.dataset.cf}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -838,7 +845,7 @@ ${cZones(nx)}
     list.innerHTML=CALLS.map((c,i)=>{
       const m=Object.assign({},MTG[c.id]||{}); NOTE_PARTS.forEach(([k])=>{ if(!noteVal(m,k).trim()&&NOTES_SEED[c.id]&&NOTES_SEED[c.id][k]) m[k]=NOTES_SEED[c.id][k]; }); ['recording','passcode'].forEach(k=>{ if(!(m[k]||'').trim()&&NOTES_SEED[c.id]&&NOTES_SEED[c.id][k]) m[k]=NOTES_SEED[c.id][k]; }); const past=isPast(c); const ed=mtgEditing===c.id;
       const dubai=new Date(c.start).toLocaleString('en-GB',{timeZone:'Asia/Dubai',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true});
-      const pills=(hasNotes(m)?'<span class="pill ok">Notes</span>':'')+(m.recording?'<span class="pill ok">Recording</span>':'')+(!past?'<span class="pill proj">Upcoming</span>':(!hasNotes(m)?'<span class="pill soon">Notes to add</span>':''));
+      const pills=(c.tentative?'<span class="pill soon">Not confirmed</span>':'')+(hasNotes(m)?'<span class="pill ok">Notes</span>':'')+(m.recording?'<span class="pill ok">Recording</span>':'')+(!past?'<span class="pill proj">Upcoming</span>':(!hasNotes(m)?'<span class="pill soon">Notes to add</span>':''));
       const open=ed||i===nextIdx||(past&&i===nextIdx-1)||(nextIdx<0&&i===CALLS.length-1);
       const body=ed?`${NOTE_PARTS.map(([k,h,ph])=>`<div><h4><label for="mn-${k}-${c.id}">${h}</label></h4><div class="fmtbar" role="toolbar" aria-label="Formatting for ${h}" data-for="mn-${k}-${c.id}"><button type="button" data-fmt="b" title="Bold (Ctrl/⌘+B)" aria-label="Bold"><b>B</b></button><button type="button" data-fmt="i" title="Italic (Ctrl/⌘+I)" aria-label="Italic"><i>I</i></button><button type="button" data-fmt="h" title="Heading" aria-label="Heading">H</button><button type="button" data-fmt="ul" title="Bulleted list" aria-label="Bulleted list">• List</button><button type="button" data-fmt="ol" title="Numbered list" aria-label="Numbered list">1. List</button><button type="button" data-fmt="a" title="Link" aria-label="Link">Link</button></div><textarea id="mn-${k}-${c.id}" placeholder="${ph}">${esc(noteVal(m,k))}</textarea></div>`).join('')}<p class="fmthint">Formatting: **bold**, *italic*, # heading, lines starting with - or 1. become lists, [text](https://…) for links.</p>
         <div class="recrow"><div><h4><label for="mr-${c.id}">Recording link</label></h4><input type="url" id="mr-${c.id}" placeholder="https://ypo.zoom.us/rec/…" value="${esc(m.recording||'')}"></div><div><h4><label for="mp-${c.id}">Recording passcode</label></h4><input type="text" id="mp-${c.id}" placeholder="If the recording has one" autocomplete="off" value="${esc(m.passcode||'')}"></div></div>
@@ -942,7 +949,7 @@ ${cZones(nx)}
     [67, "Virtual", "", "Virtual workshop facilitator training", "Shared", "All four", "TBD Feb", "TBD Feb", 0, ""],
     [68, "Virtual", "", "Schedule virtual rehearsals with the producer, then dry run", "TBC", "", "TBD Feb", "TBD Feb", 0, "Merged 2"],
     [69, "Virtual", "", "Pre/post comms for the virtual sessions", "Champions", "", "TBD March-May", "TBD March-May", 0, ""],
-    [70, "Virtual", "", "Deliver the virtual workshops", "TBC", "", "TBD Feb", "TBD Feb", 0, ""],
+    [70, "Virtual", "", "Deliver virtual Session 1 (9am New York)", "Jill, Marios", "", "2027-04-05", "2027-04-05", 0, "Management facilitators TBC"],
     [71, "Build", "", "Agree the wording for the four personas (Connector, Strategist/Thinker, Innovator, Feeler)", "Champions", "", "2026-12-02", "2026-12-08", 1, "Agreed at Meeting 5 (8 Dec); wireframe updated to match"],
     [72, "Build", "", "Schedule the JD calls, split by cohort", "Tamara", "", "2026-12-02", "2026-12-23", 0, "Meeting 5: JD calls Wed 23 Dec and Wed 20 Jan, both 7:30am Sydney time"],
     [73, "Build", "", "Send the plain-text slides", "Ben", "", "2026-12-02", "2026-12-02", 0, "Ben. Draft Slides (1st Version) in Resources"],
@@ -969,8 +976,10 @@ ${cZones(nx)}
     [94, "Build", "", "Check with David whether the workbook can use an adjusted look vs. the standard OESC template", "Michelle", "", "TBD Jan", "TBD Jan", 0, "Meeting 6; no date set"],
     [95, "Build", "", "Finalise deck visuals, including speaker headshots (informal door selfies where possible)", "Mandi, Mia", "", "TBD Jan", "TBD Jan", 0, "Meeting 6; no date set"],
     [96, "GLC Bangkok", "Comms", "Pick 3–5 returning MEO panelists from the registration data and hold 15-minute vet calls", "Champions", "", "TBD Jan", "TBD Jan", 0, "Meeting 6: ideally 2+ terms, vetted for speaking ability. 13 returners from Chicago"],
-    [97, "Virtual", "", "Confirm the virtual session dates and times with Pria and Niloma, then announce on WhatsApp", "Tamara", "", "TBD Jan", "TBD Jan", 0, "Meeting 6: options are 21 June at 9pm New York (1pm is 3am Sydney) and/or 14 April. Check Jill's board meeting"],
-    [98, "Virtual", "", "Confirm travel and availability for the proposed June virtual dates", "Marios", "", "TBD Jan", "TBD Jan", 0, "Meeting 6"]
+    [97, "Virtual", "", "Announce the virtual session dates and times on WhatsApp", "Tamara", "", "TBD Jan", "TBD Jan", 0, "Session 1 Mon 5 Apr 9am New York (Jill, Marios); Session 3 Wed 9 Jun 9pm New York (Mia, Ben). Session 2 options: Thu 1 Apr, Mon 19 Apr or Thu 27 May, 1pm New York"],
+    [98, "Virtual", "", "Confirm travel and availability for the proposed June virtual dates", "Marios", "", "TBD Jan", "TBD Jan", 0, "Meeting 6"],
+    [99, "Virtual", "", "Deliver virtual Session 3 (9pm New York)", "Mia, Ben", "", "2027-06-09", "2027-06-09", 0, "Wed 9 Jun New York = Thu 10 Jun in Dubai, Sydney and NZ. Management facilitators TBC"],
+    [100, "Virtual", "", "Vote on the Session 2 date (1 Apr, 19 Apr or 27 May, 1pm New York)", "Jill, Marios", "Tamara", "2026-12-18", "2026-12-23", 0, "WhatsApp poll; only Jill and Marios vote"]
   ];
   const SECS=[['Planning & outline','var(--muted)'],['Build','var(--azure)'],['GLC Bangkok','var(--green)'],['GLC San Diego','var(--teal)'],['Virtual','var(--gold)']];
   const SEC_COLOR=Object.fromEntries(SECS);
