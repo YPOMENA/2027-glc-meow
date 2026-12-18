@@ -320,6 +320,25 @@ table.sched td .sl{display:block;font-size:11px;font-weight:600;color:var(--gold
 table.reg td.n,table.reg th.n{text-align:right;font-variant-numeric:tabular-nums}
 table.reg tr.tot td{font-weight:700;color:var(--blue);border-bottom:0;border-top:2px solid var(--line)}
 .fn{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+/* all calls */
+.callmonth{font-family:var(--display);font-weight:600;color:var(--blue);font-size:15px;padding:20px 0 6px}
+.callmonth:first-child{padding-top:4px}
+.crow{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.crow .cd{font-weight:700;color:var(--gold);font-size:14px;line-height:1.35}
+.crow .cd small{display:block;font-weight:700;color:var(--ink);font-size:13px}
+.crow .cd small+small{color:var(--muted);font-weight:400;font-size:12px}
+.crow .ct{font-weight:700;color:var(--ink)}
+.crow .ct .pill{margin-left:6px;vertical-align:1px}
+.cm{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:3px}
+.cm b{color:var(--ink)}
+.crow .cj{justify-self:end;white-space:nowrap}
+.crow.past{opacity:.5}
+.crow.nx{background:var(--gold-soft);border-radius:12px;padding-inline:12px;border-top-color:transparent}
+.pill.t-team{background:var(--paper-2);color:var(--azure);border:1px solid var(--line)}
+.pill.t-jd{background:var(--opt);color:var(--opt-ink)}
+.pill.t-lt{background:var(--amber-soft);color:var(--gold)}
+.pill.t-lh{background:color-mix(in srgb,var(--teal) 14%,var(--card));color:var(--teal)}
+@media (max-width:600px){.crow{grid-template-columns:minmax(0,1fr)}.crow .cj{justify-self:start}}
 footer{padding-block:48px 40px;color:var(--muted);font-size:13px;display:grid;gap:4px}
 footer b{color:var(--blue);font-family:var(--display)}
 
@@ -363,7 +382,7 @@ footer b{color:var(--blue);font-family:var(--display)}
 
   <div class="tabs" role="tablist" aria-label="Hub views">
     <button class="tab" role="tab" id="tab-hub" aria-controls="view-hub" aria-selected="true" data-view="hub">Planning hub</button>
-    
+    <button class="tab" role="tab" id="tab-calls" aria-controls="view-calls" aria-selected="false" data-view="calls">Calls</button>
     <button class="tab" role="tab" id="tab-meetings" aria-controls="view-meetings" aria-selected="false" data-view="meetings">Meeting notes &amp; recordings</button>
     <button class="tab" role="tab" id="tab-reg" aria-controls="view-reg" aria-selected="false" data-view="reg">Registration</button>
   </div>
@@ -388,30 +407,12 @@ footer b{color:var(--blue);font-family:var(--display)}
     <div class="months" id="months"></div>
   </section>
 
-  <!-- CALLS -->
-  <section id="calls">
-    <div class="sec-head"><div class="eyebrow">GLC content team calls · Oct–Dec 2026</div><span class="sync">Cadence owner: Tamara (backup Niloma)</span></div>
-    <div class="grid2" style="margin-bottom:16px">
+  <!-- COMING UP (the full list is in the Calls tab) -->
+  <section id="upcoming">
+    <div class="sec-head"><div class="eyebrow">Coming up · calls</div><button type="button" class="linkbtn" data-goto="calls">See all calls →</button></div>
+    <div class="grid2">
       <div class="card next" id="nextCall"></div>
-      <div class="card">
-        <div class="eyebrow" style="margin-bottom:10px">How the calls work</div>
-        <p style="margin:0 0 8px">6 calls, Oct–Dec · 60 minutes each · Cohorts A &amp; B together. Each call has its own Zoom link.</p>
-        <ul class="slots" id="callList"></ul>
-        <p class="muted" style="margin:8px 0 0;font-size:13px">Separate invites from Tamara, not a series; calendars convert to local time.</p>
-      </div>
-    </div>
-    <div class="card">
-      <div>
-        <div class="eyebrow" style="margin-bottom:8px">Out of office &amp; travel</div>
-        <div class="chips small">
-          <span class="chip"><b>Niloma</b> · 16–23 Oct, 26–27 Nov</span>
-          <span class="chip"><b>Mandi</b> · 12–16 Oct, 26–29 Oct, 25–30 Nov</span>
-          <span class="chip"><b>Jennifer</b> · 22–25 Oct, 22 Dec–3 Jan</span>
-          <span class="chip"><b>Tamara</b> · 18–23 Oct, 24–27 Nov</span>
-          <span class="chip"><b>Marios</b> · in North America 30 Oct–16 Nov</span>
-          <span class="chip"><b>Mia</b> · in Sydney 15–22 Oct</span>
-        </div>
-      </div>
+      <div class="card"><div class="eyebrow" style="margin-bottom:6px">After that</div><div class="rows" id="soonList"></div></div>
     </div>
   </section>
 
@@ -476,6 +477,41 @@ footer b{color:var(--blue);font-family:var(--display)}
   </section>
 
   </div>
+  <div id="view-calls" role="tabpanel" aria-labelledby="tab-calls" hidden>
+  <section id="calls">
+    <div class="sec-head"><div class="eyebrow">All calls · Oct 2026–May 2027</div><span class="sync">Dates and times in Dubai time</span></div>
+    <div class="card">
+      <div class="filters" role="group" aria-label="Show calls">
+        <span class="lab">Show</span>
+        <button class="fbtn" data-cf="when" data-v="all" aria-pressed="true">All</button>
+        <button class="fbtn" data-cf="when" data-v="upcoming" aria-pressed="false">Upcoming</button>
+        <button class="fbtn" data-cf="when" data-v="past" aria-pressed="false">Past</button>
+      </div>
+      <div class="filters" role="group" aria-label="Call type">
+        <span class="lab">Type</span>
+        <button class="fbtn" data-cf="type" data-v="all" aria-pressed="true">All types</button>
+        <button class="fbtn" data-cf="type" data-v="team" aria-pressed="false">Content team</button>
+        <button class="fbtn" data-cf="type" data-v="jd" aria-pressed="false">JD coaching</button>
+        <button class="fbtn" data-cf="type" data-v="lh" aria-pressed="false">LifeHikes</button>
+        <button class="fbtn" data-cf="type" data-v="lt" aria-pressed="false">Learning Team</button>
+        <button class="fbtn" data-cf="type" data-v="ot" aria-pressed="false">Other</button>
+      </div>
+      <div id="allCalls"></div>
+      <p class="muted" style="font-size:13px;margin:16px 0 0">Content team calls are separate invites from Tamara, 60 minutes, Cohorts A &amp; B together; their notes and recordings are under Meeting notes. JD calls are split by cohort. LifeHikes shows only the sessions someone has signed up for. Each call shows its time for the rest of the team underneath.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="eyebrow" style="margin-bottom:8px">Out of office &amp; travel</div>
+        <div class="chips small">
+          <span class="chip"><b>Niloma</b> · 16–23 Oct, 26–27 Nov</span>
+          <span class="chip"><b>Mandi</b> · 12–16 Oct, 26–29 Oct, 25–30 Nov</span>
+          <span class="chip"><b>Jennifer</b> · 22–25 Oct, 22 Dec–3 Jan</span>
+          <span class="chip"><b>Tamara</b> · 18–23 Oct, 24–27 Nov</span>
+          <span class="chip"><b>Marios</b> · in North America 30 Oct–16 Nov</span>
+          <span class="chip"><b>Mia</b> · in Sydney 15–22 Oct</span>
+        </div>
+    </div>
+  </section>
+  </div>
   <div id="view-meetings" role="tabpanel" aria-labelledby="tab-meetings" hidden>
   <section id="meetings">
     <div class="sec-head"><div class="eyebrow">Meeting notes &amp; recordings</div><span class="sync" id="mtgNote">Loading…</span></div>
@@ -488,8 +524,8 @@ footer b{color:var(--blue);font-family:var(--display)}
     <div class="sec-head"><div class="eyebrow">MEO workshop registration</div><span class="sync">Dashboard as of Tue 15 Dec 2026, 7:05pm</span></div>
     <div class="kpis kpis3" style="margin-top:0">
       <div class="tile"><div class="lbl">Registered</div><div class="big num">188</div><div class="sub">across both workshops</div></div>
-      <div class="tile"><div class="lbl">GLC San Diego</div><div class="big num">128</div><div class="meter"><i style="width:68.1%;background:var(--teal)"></i></div><div class="sub"><b>68%</b> of registrations</div></div>
-      <div class="tile"><div class="lbl">GLC Bangkok</div><div class="big num">60</div><div class="meter"><i style="width:31.9%;background:var(--green)"></i></div><div class="sub"><b>32%</b> of registrations</div></div>
+      <div class="tile"><div class="lbl">GLC San Diego</div><div class="big num">128</div><div class="meter"><i style="width:68.1%;background:var(--teal)"></i></div><div class="sub"><b>68%</b> of registrations</div><div class="sub">Average YPO tenure <b>11 years</b></div></div>
+      <div class="tile"><div class="lbl">GLC Bangkok</div><div class="big num">60</div><div class="meter"><i style="width:31.9%;background:var(--green)"></i></div><div class="sub"><b>32%</b> of registrations</div><div class="sub">Average YPO tenure <b>9 years</b></div></div>
     </div>
   </section>
   <section>
@@ -552,10 +588,10 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   // View tabs
-  const VIEWS={hub:['road','calls','resources','tasks'],meetings:['meetings'],reg:['registration']};
+  const VIEWS={hub:['road','upcoming','resources','tasks'],calls:['calls'],meetings:['meetings'],reg:['registration']};
   function showView(v,scrollTo){
     document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));
-    $('#view-hub').hidden=v!=='hub'; $('#view-meetings').hidden=v!=='meetings'; $('#view-reg').hidden=v!=='reg';
+    Object.keys(VIEWS).forEach(k=>{$('#view-'+k).hidden=k!==v;});
     try{localStorage.setItem('meo-view',v)}catch(e){}
     if(scrollTo){const el=document.getElementById(scrollTo); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});}
   }
@@ -646,9 +682,83 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
     const lt=localTime(c.start,(ex&&ex.tz)||p[3]); const out=!!rsvp[c.id+'-'+p[0]];
     return{out,maybe:false,odd:lt.odd,txt:lt.txt,tag:(ex&&ex.note)||''};};
   // Team locations for showing a call's time around the world (Dubai first)
-  const ZONES=[['Dubai','Asia/Dubai'],['California','America/Los_Angeles'],['Toronto','America/Toronto'],['Cyprus','Asia/Nicosia'],['Kolkata','Asia/Kolkata'],['Kuala Lumpur','Asia/Kuala_Lumpur'],['Sydney','Australia/Sydney'],['New Zealand','Pacific/Auckland']];
-  const zoneTimes=c=>`<div class="tz">${ZONES.map(([n,tz])=>{const t=localTime(c.start,tz); return `<span class="${t.odd?'odd':''}">${esc(n)} <b>${esc(t.txt)}</b></span>`;}).join('')}</div>`;
+  // [standard name, daylight-saving name, time zone]; Dubai first
+  const ZONES=[['GST','GST','Asia/Dubai'],['PST','PDT','America/Los_Angeles'],['EST','EDT','America/Toronto'],['EET','EEST','Asia/Nicosia'],['MYT','MYT','Asia/Kuala_Lumpur'],['AEST','AEDT','Australia/Sydney'],['NZST','NZDT','Pacific/Auckland']];
+  const offMin=(iso,tz)=>{const m=new Date(iso).toLocaleString('en-US',{timeZone:tz,timeZoneName:'longOffset'}).match(/GMT([+-])(\d{2}):?(\d{2})?/); return m?(m[1]==='-'?-1:1)*(+m[2]*60+ +(m[3]||0)):0;};
+  const zName=(z,iso)=>{ if(z[0]===z[1]) return z[0]; const y=new Date(iso).getUTCFullYear(); const a=offMin(y+'-01-15T00:00:00Z',z[2]), b=offMin(y+'-07-15T00:00:00Z',z[2]); return a!==b&&offMin(iso,z[2])===Math.max(a,b)?z[1]:z[0]; };
+  const zoneTimes=c=>`<div class="tz">${ZONES.map(z=>{const t=localTime(c.start,z[2]); return `<span class="${t.odd?'odd':''}">${esc(zName(z,c.start))} <b>${esc(t.txt)}</b></span>`;}).join('')}</div>`;
   const zoomId=u=>{const m=String(u).match(/\/j\/(\d+)/); return m?m[1].replace(/^(\d{3})(\d{4})(\d+)$/,'$1 $2 $3'):'';};
+  // ── All calls (Calls tab and the "Coming up" block). start = UTC, dur = minutes. Dubai has no daylight saving.
+  const MORE_CALLS=[
+    // JD Schramm coaching, split by cohort
+    {id:'jdb1',type:'jd',start:'2026-12-22T20:30:00Z',dur:30,title:'JD Schramm call · MEOW B (Mia & Ben)',org:'Jennifer',att:'JD Schramm, Mia, Ben',zones:[['AEST','AEDT','Australia/Sydney'],['NZST','NZDT','Pacific/Auckland']]},
+    {id:'jda1',type:'jd',start:'2027-01-07T13:00:00Z',dur:60,title:'JD Schramm call · MEOW A (Jill & Marios)',org:'Niloma',att:'JD Schramm, Jill, Marios',zones:[['EST','EDT','America/Toronto'],['EET','EEST','Asia/Nicosia']],note:'Content flow and opening'},
+    {id:'jdb2',type:'jd',start:'2027-01-19T20:30:00Z',dur:30,title:'JD Schramm call · MEOW B (Mia & Ben)',org:'Jennifer',att:'JD Schramm, Mia, Ben',zones:[['AEST','AEDT','Australia/Sydney'],['NZST','NZDT','Pacific/Auckland']]},
+    {id:'jda2',type:'jd',start:'2027-02-11T13:30:00Z',dur:60,title:'JD Schramm call · MEOW A (Jill & Marios)',org:'Niloma',att:'JD Schramm, Jill, Marios',zones:[['EST','EDT','America/Toronto'],['EET','EEST','Asia/Nicosia']],note:'Delivery practice'},
+    // Learning Team (WDT) calls, from the calendar invites (Dubai time)
+    {id:'lt1',type:'lt',start:'2027-01-19T13:00:00Z',dur:60,title:'WDT Check In Call',org:'Learning Team',att:'Everyone',zoom:'https://ypo.zoom.us/j/95641791224'},
+    {id:'lt4',type:'lt',start:'2027-02-23T13:00:00Z',dur:60,title:'WDT BKK Final Check In Call',org:'Learning Team',att:'Everyone',zoom:'https://ypo.zoom.us/j/95641791224'},
+    {id:'lt5',type:'lt',start:'2027-03-23T12:00:00Z',dur:60,title:'WDT BKK Debrief Call',org:'Learning Team',att:'Everyone',zoom:'https://ypo.zoom.us/j/95641791224'},
+    {id:'lt7',type:'lt',start:'2027-04-13T12:00:00Z',dur:60,title:'WDT SAN Final Check In Call',org:'Learning Team',att:'Everyone',zoom:'https://ypo.zoom.us/j/95641791224'},
+    {id:'lt8',type:'lt',start:'2027-05-18T12:00:00Z',dur:60,title:'WDT SAN Debrief Call / WDT Celebration Call',org:'Learning Team',att:'Everyone',zoom:'https://ypo.zoom.us/j/95641791224'},
+    // Other
+    {id:'opy',type:'ot',start:'2027-01-05T19:00:00Z',dur:60,title:'MEO App (OPY) Demo for MEOW Champions',org:'Niloma',att:'MEOW Champions',note:'Tamara declined',zoom:'https://ypo.zoom.us/j/94199233509'}
+  ];
+  // Who has asked for which LifeHikes session (key = course + session number)
+  const LH_SIGNED={A1:'Marios',A2:'Mia, Ben',B1:'Mia, Ben',B2:'Marios',C1:'Jill',C3:'Marios'};
+  // LifeHikes training, original schedule (all times EST = UTC-5)
+  [['A','Part 1','New Champions and Management',['2027-01-14T14:00:00Z','2027-01-15T01:00:00Z','2027-01-20T14:00:00Z']],
+   ['B','Part 2','New Champions and Management',['2027-02-04T01:00:00Z','2027-02-09T14:00:00Z','2027-02-11T14:00:00Z','2027-02-16T14:00:00Z','2027-02-19T01:00:00Z']],
+   ['C','returning','Returning Champions and Management',['2027-02-09T01:00:00Z','2027-02-10T14:00:00Z','2027-02-17T14:00:00Z']]
+  ].forEach(([k,part,who,starts])=>starts.forEach((st,i)=>{
+    if(!LH_SIGNED[k+(i+1)]) return;
+    MORE_CALLS.push({id:'lh'+k+(i+1),type:'lh',start:st,dur:90,title:`LifeHikes Course ${k}${part==='returning'?'':' ('+part+')'} · session ${i+1} of ${starts.length}`,org:'Pria',att:who,signed:LH_SIGNED[k+(i+1)]});
+  }));
+  const TYPES={team:['Content team','t-team'],jd:['JD coaching','t-jd'],lh:['LifeHikes','t-lh'],lt:['Learning Team','t-lt'],ot:['Other','t-team']};
+  const ALL_CALLS=CALLS.map(c=>({...c,type:'team',dur:60,org:'Tamara',att:'Cohort A & B',title:c.title.replace(/^MEOW GLC (Content: )?/,'MEOW ').replace(' (Cohorts A & B)','')}))
+    .concat(MORE_CALLS).sort((a,b)=>new Date(a.start)-new Date(b.start));
+  const cf={when:'all',type:'all'};
+  const cEnd=c=>new Date(c.start).getTime()+c.dur*60e3;
+  const cPast=c=>now>cEnd(c);
+  const hm=(ms,tz)=>{const [h,m]=new Date(ms).toLocaleString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).split(':').map(Number); return {h:h%24,m};};
+  const t12=x=>(x.h%12||12)+':'+String(x.m).padStart(2,'0'); const ap=x=>x.h<12?'am':'pm';
+  const tRange=c=>{const a=hm(new Date(c.start).getTime(),'Asia/Dubai'), b=hm(cEnd(c),'Asia/Dubai'); return ap(a)===ap(b)?`${t12(a)}–${t12(b)}${ap(b)}`:`${t12(a)}${ap(a)}–${t12(b)}${ap(b)}`;};
+  const cDay=c=>new Date(c.start).toLocaleDateString('en-GB',{timeZone:'Asia/Dubai',weekday:'short',day:'numeric',month:'short'});
+  const cMonth=c=>new Date(c.start).toLocaleDateString('en-GB',{timeZone:'Asia/Dubai',month:'long',year:'numeric'});
+  const cZones=c=>`<div class="tz">${(c.zones?[ZONES[0],...c.zones]:ZONES).map(z=>{const t=localTime(c.start,z[2]); return `<span class="${t.odd?'odd':''}">${esc(zName(z,c.start))} <b>${esc(t.txt)}</b></span>`;}).join('')}</div>`;
+  const tPill=c=>`<span class="pill ${TYPES[c.type][1]}">${TYPES[c.type][0]}</span>`;
+  const cMeta=c=>`<div class="cm"><span>Organizer <b>${c.org==='TBC'?'<span class="tbc">TBC</span>':esc(c.org)}</b></span><span>Attendees <b>${esc(c.att)}</b></span>${c.signed?`<span>Signed up <b>${esc(c.signed)}</b></span>`:''}${c.note?`<span>${esc(c.note)}</span>`:''}</div>`;
+  function callRow(c,nx){
+    const past=cPast(c);
+    const right=past&&c.type==='team'?'<button type="button" class="linkbtn" data-goto="meetings">Notes &amp; recording</button>':'';
+    return `<div class="crow${past?' past':''}${nx?' nx':''}"><div class="cd">${esc(cDay(c))}<small>${esc(tRange(c))}</small><small>${c.dur} min</small></div>
+      <div><div class="ct">${esc(c.title)}${tPill(c)}${nx?'<span class="pill soon">Next</span>':''}</div>${cMeta(c)}${past?'':cZones(c)}</div><div class="cj">${right}</div></div>`;
+  }
+  function renderCalls(){
+    const nx=ALL_CALLS.find(c=>!cPast(c));
+    const list=ALL_CALLS.filter(c=>(cf.type==='all'||c.type===cf.type)&&(cf.when==='all'||(cf.when==='past')===cPast(c)));
+    let h='', mo='';
+    list.forEach(c=>{const m=cMonth(c); if(m!==mo){h+=`<div class="callmonth">${esc(m)}</div>`; mo=m;} h+=callRow(c,c===nx);});
+    $('#allCalls').innerHTML=h||'<div class="empty">No calls with these filters.</div>';
+    const nc=$('#nextCall'); if(!nc) return;
+    if(!nx){ nc.innerHTML='<div class="eyebrow">Next call</div><p>No more calls scheduled.</p>'; $('#soonList').innerHTML=''; return; }
+    let att=''; const ti=CALLS.findIndex(x=>x.id===nx.id);
+    if(nx.type==='team'&&ti>=0){ const st=PEOPLE.map(p=>({p,s:cellState(p,ti)}));
+      att=`<ul style="margin-top:12px">${st.map(x=>`<li class="${x.s.out?'o':(x.s.odd||x.s.maybe)?'e':''}"><span>${esc(x.p[1])}</span><span>${x.s.out?(x.s.fixed?esc(x.s.txt):"Can't make it"):esc(x.s.txt)}</span></li>`).join('')}</ul>`; }
+    nc.innerHTML=`<div class="eyebrow">Next call</div><div class="when-big">${esc(cDay(nx))}</div><div class="muted" style="font-size:14px">${esc(tRange(nx))} Dubai time · ${nx.dur} min</div>
+      <div style="font-weight:700;margin-top:10px">${esc(nx.title)} ${tPill(nx)}</div>${cMeta(nx)}
+${cZones(nx)}
+      ${nx.agenda?`<div class="eyebrow" style="margin:12px 0 4px">Agenda</div><ol class="slots" style="margin:0">${nx.agenda.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>`:''}${att}`;
+    const after=ALL_CALLS.filter(c=>!cPast(c)&&c!==nx).slice(0,4);
+    $('#soonList').innerHTML=after.map(c=>`<div class="row"><div class="d">${esc(cDay(c))}</div><div><div class="t">${esc(c.title)}</div><div class="s">${esc(tRange(c))} Dubai · ${esc(TYPES[c.type][0])}</div></div></div>`).join('')
+      +`<p style="margin:12px 0 0"><button type="button" class="linkbtn" data-goto="calls">See all ${ALL_CALLS.length} calls →</button></p>`;
+  }
+  document.querySelectorAll('.fbtn[data-cf]').forEach(b=>b.addEventListener('click',()=>{
+    cf[b.dataset.cf]=b.dataset.v;
+    document.querySelectorAll(`.fbtn[data-cf="${b.dataset.cf}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    renderCalls();
+  }));
+  document.addEventListener('click',e=>{ const g=e.target.closest('[data-goto]'); if(!g) return; e.preventDefault(); showView(g.dataset.goto,g.dataset.goto); });
   function renderSched(){
     let h='<thead><tr><th>Person</th>'+CALLS.map((c,i)=>`<th class="${isPast(c)?'past':''}${i===nextIdx?' nx':''}">${esc(c.label)}<span class="sl">${i===nextIdx?'Next':''}</span></th>`).join('')+'</tr></thead><tbody>';
     PEOPLE.forEach(p=>{
@@ -659,18 +769,9 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
     });
     h+='<tr class="tot"><td>Attending</td>'+CALLS.map((c,i)=>`<td class="num ${isPast(c)?'past':''}">${PEOPLE.filter(p=>{const s=cellState(p,i);return !s.out&&!s.maybe}).length} of ${PEOPLE.length}${PEOPLE.some(p=>cellState(p,i).maybe)?`<span class="sl">+ ${PEOPLE.filter(p=>cellState(p,i).maybe).length} maybe</span>`:''}</td>`).join('')+'</tr></tbody>';
     if($('#sched')) $('#sched').innerHTML=h;
-    // next call card
-    const nc=$('#nextCall');
-    if(nextIdx<0){nc.innerHTML='<div class="eyebrow">Next content team call</div><p>All scheduled calls for Oct–Dec are done.</p>';return;}
-    const c=CALLS[nextIdx]; const st=PEOPLE.map(p=>({p,s:cellState(p,nextIdx)})); const n=st.filter(x=>!x.s.out&&!x.s.maybe).length; const nm=st.filter(x=>x.s.maybe).length;
-    const dubai=new Date(c.start).toLocaleString('en-GB',{timeZone:'Asia/Dubai',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true});
-    nc.innerHTML=`<div class="eyebrow">Next content team call</div><div class="when-big">${esc(c.label)}</div><div class="muted" style="font-size:14px">${esc(dubai)} Dubai time · 60 min</div>
-      <div class="att"><div class="meter"><i style="width:${n/PEOPLE.length*100}%"></i></div><b class="num">${n} of ${PEOPLE.length} confirmed${nm?` · ${nm} maybe`:''}</b></div>
-      ${c.title?`<div style="font-weight:700;margin-top:6px">${esc(c.title)}</div>`:''}${c.zoom?`<p style="margin:4px 0 0;font-size:14px"><a href="${esc(c.zoom)}" target="_blank" rel="noopener">Join on Zoom</a> · Meeting ID ${esc(zoomId(c.zoom))}</p>`:''}${c.agenda?`<div class="eyebrow" style="margin:12px 0 4px">Agenda</div><ol class="slots" style="margin:0 0 12px">${c.agenda.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>`:''}<ul>${st.map(x=>`<li class="${x.s.out?'o':(x.s.odd||x.s.maybe)?'e':''}"><span>${esc(x.p[1])}</span><span>${x.s.out?(x.s.fixed?esc(x.s.txt):"Can't make it"):(x.s.maybe?'Maybe · '+esc(x.s.tag):esc(x.s.txt))}</span></li>`).join('')}</ul>`;
+    renderCalls();
   }
   renderSched();
-  $('#callList').innerHTML=CALLS.map(c=>{const d=new Date(c.start).toLocaleString('en-GB',{timeZone:'Asia/Dubai',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true});
-    return `<li class="${isPast(c)?'muted past-call':''}"><b>${esc((c.title||'').replace(/^MEOW GLC (Content: )?/,'').replace(' (Cohorts A & B)',''))}</b> · ${esc(d)} Dubai${c.zoom?` · <a href="${esc(c.zoom)}" target="_blank" rel="noopener">Zoom</a>`:''}${zoneTimes(c)}</li>`;}).join('');
   if($('#sched')) $('#sched').addEventListener('click',async e=>{
     const b=e.target.closest('button.cell'); if(!b||b.disabled)return; const k=b.dataset.k; const out=!rsvp[k];
     if(out)rsvp[k]=true; else delete rsvp[k]; renderSched();
@@ -863,7 +964,7 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
     [89, "Build", "", "Update the deck from Mia's feedback and add the YPO logo to slides missing it", "Mandi", "Mia", "2026-12-08", "2026-12-16", 0, "PowerPoint, high-contrast design: logo top right, titles above the red line, QR codes moved to the workbook"],
     [90, "Build", "", "Confirm Vikas's availability for both workshops", "Jill", "", "2026-12-08", "2026-12-16", 0, "Jill to text Vikas. Meeting 6: Vikas will speak on the champion journey and the Innovator persona"],
     [91, "Build", "", "Review the wireframe and content flow ahead of the first JD call", "Everyone", "", "2026-12-08", "2026-12-16", 0, "Before the 16 Dec call"],
-    [92, "GLC Bangkok", "Comms", "Add YPO tenure (1 year, 4 years, etc.) to the registration data report", "Tamara", "", "TBD Jan", "TBD Jan", 0, "Meeting 6; no date set"],
+    [92, "GLC Bangkok", "Comms", "Add YPO tenure (1 year, 4 years, etc.) to the registration data report", "Tamara", "", "2026-12-18", "2026-12-18", 1, "Meeting 6. Done 18 Dec: average tenure 11 years San Diego, 9 years Bangkok (Registration tab)"],
     [93, "GLC Bangkok", "Print, ship & rehearse", "Source and share samples of engraved persona keys and tassels", "Tamara, Jennifer", "", "2026-12-16", "2027-01-11", 0, "Meeting 6. End date set to the 11 Jan budget deadline"],
     [94, "Build", "", "Check with David whether the workbook can use an adjusted look vs. the standard OESC template", "Michelle", "", "TBD Jan", "TBD Jan", 0, "Meeting 6; no date set"],
     [95, "Build", "", "Finalise deck visuals, including speaker headshots (informal door selfies where possible)", "Mandi, Mia", "", "TBD Jan", "TBD Jan", 0, "Meeting 6; no date set"],
@@ -1045,7 +1146,7 @@ const SUPABASE_KEY = 'sb_publishable_dukb24tfoznTtdsoDc8x_w_roDfMAHM';
       taskEditing=null; render();
     }
   });
-  document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.fbtn[data-f]').forEach(b=>b.addEventListener('click',()=>{
     f[b.dataset.f]=b.dataset.v;
     document.querySelectorAll(`.fbtn[data-f="${b.dataset.f}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
     render();
